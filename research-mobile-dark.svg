@@ -17,43 +17,26 @@
     .research-map .rm-years { font-size: 36px; }
     .research-map .rm-dates { font-size: 31px; }
     .research-map .rm-capabilities { font-size: 36px; font-weight: bold; }
-    /* The tip moves from x = -20 to 980 at constant speed.
-       Start each branch as the tip crosses x = 172, 480 or 788. */
-    .journey { display: none; }
+    /* The bar spans x = -20 to 980. Each branch starts at its own x coordinate.
+       The completed map is also the static view for reduced motion. */
+    .trace { opacity: .78; }
     @media (prefers-reduced-motion: no-preference) {
-      .journey { display: inline; --cycle: 8s; }
-      .traveler { animation: travel var(--cycle) linear infinite; }
-      @keyframes travel {
-        0% { transform: translateX(-20px); color: #66b7ff; opacity: 0; }
-        2%, 97% { opacity: 1; }
-        19.2% { color: #66b7ff; }
-        50% { color: #a5acff; }
-        80.8% { color: #ce9bff; }
-        100% { transform: translateX(980px); color: #ce9bff; opacity: 0; }
+      .journey { --duration: 8s; --branch: .8s; }
+      .reasoning { --start: calc(var(--duration) * .192); }
+      .tools { --start: calc(var(--duration) * .5); }
+      .agents { --start: calc(var(--duration) * .808); }
+      .progress, .trace { stroke-dasharray: 100 101; }
+      .progress { animation: draw var(--duration) linear both; }
+      .trace { animation: draw var(--branch) ease-in-out var(--start) both; }
+      .origin { animation: reveal .15s ease-out var(--start) both; }
+      .targets { animation: reveal .2s ease-out calc(var(--start) + var(--branch)) both; }
+      @keyframes draw {
+        from { stroke-dashoffset: 100; }
+        to { stroke-dashoffset: 0; }
       }
-      .reasoning { --start: calc(var(--cycle) * .192); }
-      .tools { --start: calc(var(--cycle) * .5); }
-      .agents { --start: calc(var(--cycle) * .808); }
-      .trace, .origin, .targets {
-        opacity: 0;
-        animation: expand var(--cycle) ease-in-out var(--start) infinite;
-      }
-      .trace { stroke-dasharray: 100 100; }
-      .origin { animation-name: arrive; }
-      .targets { animation-name: highlight; }
-      @keyframes arrive {
-        0%, 25%, 100% { opacity: 0; }
-        1.5%, 20% { opacity: 1; }
-      }
-      @keyframes expand {
-        0% { stroke-dashoffset: 100; opacity: 0; }
-        1.5% { opacity: .95; }
-        10%, 20% { stroke-dashoffset: 0; opacity: .95; }
-        27%, 100% { stroke-dashoffset: 0; opacity: 0; }
-      }
-      @keyframes highlight {
-        0%, 9%, 27%, 100% { opacity: 0; }
-        11%, 20% { opacity: .95; }
+      @keyframes reveal {
+        from { opacity: 0; }
+        to { opacity: 1; }
       }
     }
     .research-map .rm-labels { font-size: 30px; font-weight: bold; }
@@ -74,6 +57,8 @@
       <stop offset=".5" stop-color="#a5acff"/>
       <stop offset="1" stop-color="#ce9bff"/>
     </linearGradient>
+    <path id="rm-track" pathLength="100" d="M-20 0H980"/>
+    <linearGradient id="rm-bar" xlink:href="#rm-spectrum" gradientUnits="userSpaceOnUse" x1="-20" x2="980"/>
     <linearGradient id="rm-leading">
       <stop stop-color="#558bc7" stop-opacity=".12"/>
       <stop offset="1" stop-color="#779acf"/>
@@ -220,7 +205,10 @@
         </g>
       </g>
       <g class="journey">
-        <rect x="-24" y="-2" width="986" height="4" rx="2" fill="url(#rm-spectrum)" opacity=".21"/>
+        <g stroke="url(#rm-bar)" stroke-width="10">
+          <use xlink:href="#rm-track" opacity=".18"/>
+          <use class="progress" xlink:href="#rm-track"/>
+        </g>
         <g class="reasoning" color="#66b7ff">
           <use class="trace" xlink:href="#flow-reasoning"/>
           <use xlink:href="#rm-junction" x="172"/>
@@ -248,9 +236,6 @@
           <g class="targets" transform="translate(0 108)">
             <use class="rm-agent" xlink:href="#rm-target" x="864"/>
           </g>
-        </g>
-        <g class="traveler" fill="currentColor" stroke="currentColor" stroke-width="1.6">
-          <path transform="scale(1.6)" d="M0 0L-18-9 -14-2.6 -70 0 -14 2.6 -18 9Z"/>
         </g>
       </g>
     </g>
