@@ -1,6 +1,6 @@
 ### Hi, I’m Yuyang 👋
 
-I’m a research intern at ByteDance Seed and a Ph.D. candidate at Soochow University. I work on **reinforcement learning for long-horizon agents**.
+I’m a research intern at ByteDance Seed and a Ph.D. candidate at Soochow University. I work on **RL for long-horizon agents**.
 
 I’ve always seen **reinforcement learning** as a driving force behind frontier LLM capabilities.
 
