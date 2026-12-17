@@ -17,24 +17,23 @@
     .research-map .rm-years { font-size: 18px; }
     .research-map .rm-dates { font-size: 16px; }
     .research-map .rm-capabilities { font-size: 21px; font-weight: bold; }
-    /* The arrow pauses at each branch for 20% of the 12s cycle.
-       The three starts match its arrivals at 8%, 39% and 70%. */
+    /* The tip moves from x = -20 to 980 at constant speed.
+       Start each branch as the tip crosses x = 172, 480 or 788. */
     .journey { display: none; }
     @media (prefers-reduced-motion: no-preference) {
-      .journey { display: inline; --cycle: 12s; }
-      .traveler { animation: travel var(--cycle) ease-in-out infinite; }
+      .journey { display: inline; --cycle: 8s; }
+      .traveler { animation: travel var(--cycle) linear infinite; }
       @keyframes travel {
-        0%       { transform: translateX(-16px); color: #66b7ff; opacity: 0; }
-        2%       { opacity: 1; }
-        8%, 28%  { transform: translateX(172px); color: #66b7ff; }
-        39%, 59% { transform: translateX(480px); color: #a5acff; }
-        70%, 90% { transform: translateX(788px); color: #ce9bff; }
-        96%      { opacity: 1; }
-        99%, 100% { transform: translateX(981px); color: #ce9bff; opacity: 0; }
+        0% { transform: translateX(-20px); color: #66b7ff; opacity: 0; }
+        2%, 97% { opacity: 1; }
+        19.2% { color: #66b7ff; }
+        50% { color: #a5acff; }
+        80.8% { color: #ce9bff; }
+        100% { transform: translateX(980px); color: #ce9bff; opacity: 0; }
       }
-      .reasoning { --start: .96s; }
-      .tools { --start: 4.68s; }
-      .agents { --start: 8.4s; }
+      .reasoning { --start: calc(var(--cycle) * .192); }
+      .tools { --start: calc(var(--cycle) * .5); }
+      .agents { --start: calc(var(--cycle) * .808); }
       .trace, .origin, .targets {
         opacity: 0;
         animation: expand var(--cycle) ease-in-out var(--start) infinite;
@@ -251,7 +250,7 @@
           </g>
         </g>
         <g class="traveler" fill="currentColor" stroke="currentColor" stroke-width="1.6">
-          <path transform="scale(1)" d="M-9 0L-27-9 -23-2.6 -79 0 -23 2.6 -27 9Z"/>
+          <path transform="scale(1)" d="M0 0L-18-9 -14-2.6 -70 0 -14 2.6 -18 9Z"/>
         </g>
       </g>
     </g>
