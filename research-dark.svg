@@ -17,26 +17,43 @@
     .research-map .rm-years { font-size: 18px; }
     .research-map .rm-dates { font-size: 16px; }
     .research-map .rm-capabilities { font-size: 21px; font-weight: bold; }
-    /* The bar spans x = -20 to 980. Each branch starts at its own x coordinate.
-       The completed map is also the static view for reduced motion. */
+    /* The lower arrows fill at 128 units/s, starting at x = -32.
+       Each capability lights up when its first incoming path is complete. */
+    .rm-capabilities > g { fill: currentColor; }
     .trace { opacity: .78; }
     @media (prefers-reduced-motion: no-preference) {
-      .journey { --duration: 8s; --branch: .8s; }
-      .reasoning { --start: calc(var(--duration) * .192); }
-      .tools { --start: calc(var(--duration) * .5); }
-      .agents { --start: calc(var(--duration) * .808); }
-      .progress, .trace { stroke-dasharray: 100 101; }
-      .progress { animation: draw var(--duration) linear both; }
-      .trace { animation: draw var(--branch) ease-in-out var(--start) both; }
-      .origin { animation: reveal .15s ease-out var(--start) both; }
-      .targets { animation: reveal .2s ease-out calc(var(--start) + var(--branch)) both; }
+      .research-map { --rise: .68s; }
+      .rm-data, .rm-reasoning { --start: 1s; }
+      .rm-reward { --start: 2.5s; }
+      .rm-policy { --start: 4s; }
+      .rm-verl, .rm-tools { --start: 5.5s; }
+      .rm-agent, .rm-agents { --start: 7s; }
+      .sweep { animation: advance 8s linear both; }
+      .trace {
+        stroke-dasharray: 100 101;
+        animation: draw var(--rise) ease-in-out var(--start) both;
+      }
+      .rm-sketches > g, .endpoint {
+        animation: light .24s ease-out calc(var(--start) + var(--rise)) both;
+      }
+      .rm-capabilities > g {
+        animation: tint .24s ease-out calc(var(--start) + var(--rise)) both;
+      }
+      @keyframes advance {
+        from { transform: translateX(-1024px); }
+        to { transform: translateX(0); }
+      }
       @keyframes draw {
         from { stroke-dashoffset: 100; }
         to { stroke-dashoffset: 0; }
       }
-      @keyframes reveal {
-        from { opacity: 0; }
+      @keyframes light {
+        from { opacity: .35; }
         to { opacity: 1; }
+      }
+      @keyframes tint {
+        from { fill: #a8b6c8; }
+        to { fill: currentColor; }
       }
     }
     .research-map .rm-labels { font-size: 18px; font-weight: bold; }
@@ -56,8 +73,10 @@
       <stop offset=".5" stop-color="#a5acff"/>
       <stop offset="1" stop-color="#ce9bff"/>
     </linearGradient>
-    <path id="rm-track" pathLength="100" d="M-20 0H980"/>
-    <linearGradient id="rm-bar" xlink:href="#rm-spectrum" gradientUnits="userSpaceOnUse" x1="-20" x2="980"/>
+    <clipPath id="rm-progress">
+      <rect class="sweep" x="-32" y="-50" width="1024" height="100"/>
+    </clipPath>
+    <path id="rm-work-arrows" d="M-24 0H59m-9-8 9 8-9 8M133 0H251m-9-8 9 8-9 8M325 0H443m-9-8 9 8-9 8M517 0H635m-9-8 9 8-9 8M709 0H827m-9-8 9 8-9 8M901 0H962m-9-8 9 8-9 8"/>
     <linearGradient id="rm-leading">
       <stop stop-color="#558bc7" stop-opacity=".12"/>
       <stop offset="1" stop-color="#779acf"/>
@@ -65,7 +84,7 @@
     <g id="rm-ends" stroke-width="2.8" fill="none">
       <path d="M-24 0H46m-8-8 8 8-8 8" stroke="url(#rm-leading)"/>
       <path d="M914 0H962m-8-8 8 8-8 8" stroke="#9b86c8"/>
-      <g fill="#9b86c8" transform="translate(984 0)">
+      <g id="rm-more" fill="#9b86c8" transform="translate(984 0)">
         <circle r="2.3"/>
         <circle cx="7" r="2.3"/>
         <circle cx="14" r="2.3"/>
@@ -126,7 +145,7 @@
   <!-- The same visual vocabulary expands from a reasoning path to repeated interaction. -->
   <g class="rm-sketches" transform="translate(0 64)" aria-hidden="true" fill="none" stroke-width="3">
     <use xlink:href="#rm-ends" y="62"/>
-    <g transform="translate(172 62)" color="#66b7ff">
+    <g class="rm-reasoning" transform="translate(172 62)" color="#66b7ff">
       <use xlink:href="#rm-field"/>
       <g stroke="currentColor" stroke-width="2.5">
         <path d="M-107-21h23l11 11v31h-34Z" fill="#0d1117"/>
@@ -145,7 +164,7 @@
       <path d="M82 0l5.5 5.5L98-6" stroke="white" stroke-width="3.6"/>
     </g>
     <use xlink:href="#rm-arrow" x="326" y="62"/>
-    <g transform="translate(480 62)" color="#9ca9ff">
+    <g class="rm-tools" transform="translate(480 62)" color="#9ca9ff">
       <use xlink:href="#rm-field"/>
       <path d="M-55-12C-28-43 22-43 51-15M41-16l10 1-1-10M54 13C26 43-25 43-54 13m10 1-10-1 1 10" stroke="currentColor"/>
       <use xlink:href="#rm-step" x="-10" y="-34"/>
@@ -160,7 +179,7 @@
       <use xlink:href="#rm-terminal" x="81"/>
     </g>
     <use xlink:href="#rm-arrow" x="634" y="62"/>
-    <g transform="translate(788 62)" color="#ce9bff">
+    <g class="rm-agents" transform="translate(788 62)" color="#ce9bff">
       <use xlink:href="#rm-field"/>
       <path d="M-111 13H-92C-74 13-76-15-60-15H-43Q-31-15-23 0T-4 15H18C40 15 37-15 59-15H74Q91-15 91 2V14" stroke="currentColor"/>
       <path d="M-6 23C-6 49-69 48-69 12l-6 7m6-7 7 6M-29-17C-25-46 34-47 34-14l-6-6m6 6 6-7" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 5" opacity=".62"/>
@@ -175,73 +194,68 @@
   </g>
 
   <g class="rm-capabilities" transform="translate(0 58)">
-    <g transform="translate(172)" color="#6abaff">
+    <g class="rm-reasoning" transform="translate(172)" color="#6abaff">
       <text class="rm-wide" y="132">Complex Reasoning</text>
     </g>
-    <g transform="translate(480)" color="#9ca9ff">
+    <g class="rm-tools" transform="translate(480)" color="#9ca9ff">
       <text class="rm-wide" y="132">LLM Tool Use</text>
     </g>
-    <g transform="translate(788)" color="#d1a2ff">
+    <g class="rm-agents" transform="translate(788)" color="#d1a2ff">
       <text class="rm-wide" y="132">Long-Horizon Agents</text>
     </g>
   </g>
 
-  <!-- Each trajectory starts at a capability and ends at a project. -->
+  <!-- Draw each link from the project to the capability it supports. -->
   <g class="rm-methods" transform="translate(0 214)">
     <g class="rm-flow" fill="none" stroke-width="7" aria-hidden="true">
-      <g opacity=".24">
-        <g id="flow-reasoning">
-          <path pathLength="100" d="M172 0C172 39 96 29 96 74" stroke="#6abaff"/>
-          <path pathLength="100" d="M172 0C172 63 288 40 288 74" stroke="#86afff"/>
-          <path pathLength="100" d="M172 0C172 45 480 36 480 74" stroke="#a6a6ff"/>
-          <path pathLength="100" d="M172 0C172 26 654 27 672 72" stroke="#ba9bff"/>
+      <g opacity=".20">
+        <g id="flow-data">
+          <path pathLength="100" d="M96 74C96 29 172 39 172 0" stroke="#6abaff"/>
         </g>
-        <g id="flow-tools">
-          <path pathLength="100" d="M480 0C480 30 678 22 672 72" stroke="#ba9bff"/>
-          <path pathLength="100" d="M480 0C480 15 846 16 864 72" stroke="#ce9bff"/>
+        <g id="flow-reward">
+          <path pathLength="100" d="M288 74C288 40 172 63 172 0" stroke="#86afff"/>
         </g>
-        <g id="flow-agents">
-          <path pathLength="100" d="M788 0C788 35 870 29 864 72" stroke="#ce9bff"/>
+        <g id="flow-policy">
+          <path pathLength="100" d="M480 74C480 36 172 45 172 0" stroke="#a6a6ff"/>
+        </g>
+        <g id="flow-verl">
+          <path pathLength="100" d="M672 72C654 27 172 26 172 0" stroke="#ba9bff"/>
+          <path pathLength="100" d="M672 72C678 22 480 30 480 0" stroke="#ba9bff"/>
+        </g>
+        <g id="flow-agent">
+          <path pathLength="100" d="M864 72C846 16 480 15 480 0" stroke="#ce9bff"/>
+          <path pathLength="100" d="M864 72C870 29 788 35 788 0" stroke="#ce9bff"/>
         </g>
       </g>
-      <g class="journey">
-        <g stroke="url(#rm-bar)" stroke-width="6">
-          <use xlink:href="#rm-track" opacity=".18"/>
-          <use class="progress" xlink:href="#rm-track"/>
-        </g>
-        <g class="reasoning" color="#66b7ff">
-          <use class="trace" xlink:href="#flow-reasoning"/>
-          <use xlink:href="#rm-junction" x="172"/>
-          <circle class="origin" cx="172" r="5" fill="currentColor"/>
-          <g class="targets" transform="translate(0 98)">
-            <use class="rm-data" xlink:href="#rm-target" x="96"/>
-            <use class="rm-reward" xlink:href="#rm-target" x="288"/>
-            <use class="rm-policy" xlink:href="#rm-target" x="480"/>
-            <use class="rm-verl" xlink:href="#rm-target" x="672"/>
-          </g>
-        </g>
-        <g class="tools" color="#a5acff">
-          <use class="trace" xlink:href="#flow-tools"/>
-          <use xlink:href="#rm-junction" x="480"/>
-          <circle class="origin" cx="480" r="5" fill="currentColor"/>
-          <g class="targets" transform="translate(0 98)">
-            <use class="rm-verl" xlink:href="#rm-target" x="672"/>
-            <use class="rm-agent" xlink:href="#rm-target" x="864"/>
-          </g>
-        </g>
-        <g class="agents" color="#ce9bff">
-          <use class="trace" xlink:href="#flow-agents"/>
-          <use xlink:href="#rm-junction" x="788"/>
-          <circle class="origin" cx="788" r="5" fill="currentColor"/>
-          <g class="targets" transform="translate(0 98)">
-            <use class="rm-agent" xlink:href="#rm-target" x="864"/>
-          </g>
-        </g>
+      <use class="trace rm-data" xlink:href="#flow-data"/>
+      <use class="trace rm-reward" xlink:href="#flow-reward"/>
+      <use class="trace rm-policy" xlink:href="#flow-policy"/>
+      <use class="trace rm-verl" xlink:href="#flow-verl"/>
+      <use class="trace rm-agent" xlink:href="#flow-agent"/>
+      <g class="rm-reasoning" color="#66b7ff">
+        <use xlink:href="#rm-junction" x="172"/>
+        <circle class="endpoint" cx="172" r="5" fill="currentColor"/>
+      </g>
+      <g class="rm-tools" color="#a5acff">
+        <use xlink:href="#rm-junction" x="480"/>
+        <circle class="endpoint" cx="480" r="5" fill="currentColor"/>
+      </g>
+      <g class="rm-agents" color="#ce9bff">
+        <use xlink:href="#rm-junction" x="788"/>
+        <circle class="endpoint" cx="788" r="5" fill="currentColor"/>
       </g>
     </g>
     <g class="rm-timeline" transform="translate(0 98)" fill="none" aria-hidden="true">
-      <use xlink:href="#rm-ends"/>
-      <path d="M145 0H239m-8-7 8 7-8 7M337 0H431m-8-7 8 7-8 7M529 0H623m-8-7 8 7-8 7M721 0H815m-8-7 8 7-8 7" stroke="url(#rm-spectrum)" opacity=".65" stroke-width="2.5"/>
+      <use xlink:href="#rm-more"/>
+      <use xlink:href="#rm-work-arrows" stroke="url(#rm-spectrum)" stroke-width="3.5" opacity=".24"/>
+      <g clip-path="url(#rm-progress)">
+        <use xlink:href="#rm-work-arrows" stroke="url(#rm-spectrum)" stroke-width="3.5"/>
+        <use class="rm-data" xlink:href="#rm-target" x="96"/>
+        <use class="rm-reward" xlink:href="#rm-target" x="288"/>
+        <use class="rm-policy" xlink:href="#rm-target" x="480"/>
+        <use class="rm-verl" xlink:href="#rm-target" x="672"/>
+        <use class="rm-agent" xlink:href="#rm-target" x="864"/>
+      </g>
       <g class="rm-data" transform="translate(96)" color="#6abaff">
         <g class="rm-icon" stroke="currentColor" stroke-width="2.25">
           <use xlink:href="#rm-disc" stroke="none"/>
