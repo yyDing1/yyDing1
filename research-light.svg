@@ -1,32 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="160" viewBox="0 0 960 160" stroke-linejoin="round" stroke-linecap="round" role="img" aria-labelledby="title">
-<title id="title">From complex reasoning to LLM tool use and long-horizon agents</title>
+<svg class="research-map" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-42 0 1044 508"
+     width="1044" height="508" preserveAspectRatio="xMidYMin meet" role="img" aria-labelledby="rm-title" aria-describedby="rm-description"
+     text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+  <title id="rm-title">Yuyang’s Past Two Years</title>
+  <desc id="rm-description">The top row tracks frontier LLM capabilities from complex reasoning to tool use and long-horizon agents. The bottom row shows my contributions across the reinforcement learning stack. ScaleQuest, SCAN and FAPO focus on complex reasoning. My work on verl connects complex reasoning with LLM tool use. Uni-Agent brings tool use to long-horizon agents.</desc>
   <style>
-    .pulse, .halo { opacity: 0; }
+    .research-map { font-family: "Trebuchet MS", Helvetica, sans-serif; fill: #243653; }
+    .research-map .rm-caption {
+      font-size: 25px; font-weight: bold; fill: url(#rm-spectrum);
+    }
+    .research-map .rm-caption path {
+      fill: none; stroke: url(#rm-spectrum); stroke-width: .09em; opacity: .5;
+    }
+    .research-map .rm-years, .research-map .rm-dates {
+      font-weight: bold; font-variant-numeric: tabular-nums; letter-spacing: .4px;
+    }
+    .research-map .rm-years { font-size: 18px; }
+    .research-map .rm-dates { font-size: 16px; }
+    .research-map .rm-capabilities { font-size: 21px; font-weight: bold; }
+    /* Keep all seven connections visible, even with motion disabled. */
+    .trace { opacity: 0; }
     @media (prefers-reduced-motion: no-preference) {
-      .reasoning { --delay: 0s; }
-      .tools { --delay: 2.6s; }
-      .agents { --delay: 5.2s; }
-      .pulse {
-        stroke: currentColor;
-        stroke-width: 6;
-        stroke-dasharray: 13 100;
-        animation: trace 9s ease-in-out var(--delay) infinite;
+      .trace {
+        stroke-dasharray: 100 100;
+        animation: trace 10.5s ease-in-out infinite;
       }
-      .halo {
-        animation: illuminate 9s ease-in-out var(--delay) infinite;
-      }
+      .trace:nth-of-type(2) { animation-delay: 3.5s; }
+      .trace:nth-of-type(3) { animation-delay: 7s; }
       @keyframes trace {
-        0% { stroke-dashoffset: 13; opacity: 0; }
-        4%, 19% { opacity: 1; }
-        24%, 100% { stroke-dashoffset: -100; opacity: 0; }
-      }
-      @keyframes illuminate {
-        0%, 31%, 100% { opacity: 0; }
-        10%, 20% { opacity: .13; }
+        0% { stroke-dashoffset: 100; opacity: 0; }
+        4% { opacity: .8; }
+        13%, 21% { stroke-dashoffset: 0; opacity: .8; }
+        31%, 100% { stroke-dashoffset: 0; opacity: 0; }
       }
     }
+    .research-map .rm-labels { font-size: 18px; font-weight: bold; }
+    .rm-projects { font-size: 20px; }
+    .rm-projects > g, .rm-dates > g { fill: currentColor; }
+    .research-map .rm-data { color: #1560b3; }
+    .research-map .rm-reward { color: #3059b7; }
+    .research-map .rm-policy { color: #554db9; }
+    .research-map .rm-verl { color: #6549b8; }
+    .research-map .rm-agent { color: #793fb6; }
+    .research-map .rm-role { font-size: 16px; font-weight: normal; fill: #354965; }
+    .research-map .rm-venue { font-size: 15px; font-weight: normal; fill: #5c6980; }
   </style>
   <defs>
+    <linearGradient id="rm-spectrum">
+      <stop stop-color="#196dc5"/>
+      <stop offset=".5" stop-color="#515ccf"/>
+      <stop offset="1" stop-color="#8344bd"/>
+    </linearGradient>
+    <linearGradient id="rm-leading">
+      <stop stop-color="#558bc7" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#779acf"/>
+    </linearGradient>
+    <g id="rm-ends" stroke-width="2.8" fill="none">
+      <path d="M-24 0H46m-8-8 8 8-8 8" stroke="url(#rm-leading)"/>
+      <path d="M914 0H962m-8-8 8 8-8 8" stroke="#9b86c8"/>
+      <g fill="#9b86c8" transform="translate(984 0)">
+        <circle r="2.3"/>
+        <circle cx="7" r="2.3"/>
+        <circle cx="14" r="2.3"/>
+      </g>
+    </g>
     <pattern id="rm-dots" width="12" height="12" patternUnits="userSpaceOnUse">
       <circle cx="6" cy="6" r="1.3" fill="#7b8ebb" opacity=".35"/>
     </pattern>
@@ -54,11 +90,34 @@
       <path d="M-19-15h.3m6 0h.3m6 0h.3" stroke-width="3.4"/>
       <path d="M-13-2l7 7-7 7M0 12h11" fill="none" stroke-width="3.4"/>
     </g>
+    <g id="rm-external" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M0 0l9-9m-8 0h8v8"/>
+    </g>
+    <g id="rm-disc">
+      <circle r="26" fill="white"/>
+      <circle r="26" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-opacity=".28" stroke-width="1.6"/>
+    </g>
   </defs>
-  <g class="rm-sketches" transform="translate(0 5)" aria-hidden="true" fill="none" stroke-width="3">
-    <g class="reasoning" transform="translate(172 62)" color="#166ac2">
+
+  <g class="rm-heading rm-caption" transform="translate(0 20)" aria-hidden="true">
+    <path class="rm-wide" d="M24 13V8Q24 0 32 0H315M645 0H928Q936 0 936 8V13"/>
+    <text x="480" dy=".34em">Yuyang’s Past Two Years</text>
+  </g>
+  <g font-weight="bold" font-size="16" fill="#235fae">
+    <text class="rm-wide" x="11" y="82">Frontier <tspan x="11" dy="19">Capabilities</tspan></text>
+    <text class="rm-wide" x="11" y="279" textLength="98" lengthAdjust="spacingAndGlyphs" fill="#6947ad">Contributions</text>
+  </g>
+  <g class="rm-years" transform="translate(0 62)">
+    <text x="172" fill="#1560b3">2025</text>
+    <text x="480" fill="#5159c9">2025–2026</text>
+    <text x="788" fill="#793fb6">2026–Present</text>
+  </g>
+
+  <!-- The same visual vocabulary expands from a reasoning path to repeated interaction. -->
+  <g class="rm-sketches" transform="translate(0 64)" aria-hidden="true" fill="none" stroke-width="3">
+    <use xlink:href="#rm-ends" y="62"/>
+    <g transform="translate(172 62)" color="#166ac2">
       <use xlink:href="#rm-field"/>
-      <ellipse class="halo" rx="146" ry="56" stroke="none" fill="currentColor" mask="url(#rm-soft)"/>
       <g stroke="currentColor" stroke-width="2.5">
         <path d="M-107-21h23l11 11v31h-34Z" fill="white"/>
         <path d="M-84-21v11h11M-99 2h18m-18 8h12"/>
@@ -69,19 +128,16 @@
       <g stroke="#9fbde1" stroke-width="2.2" fill="white">
         <circle cx="-14" cy="27" r="5"/><circle cx="15" cy="27" r="5"/><circle cx="35" cy="-22" r="5"/>
       </g>
-      <path id="reasoning-route" pathLength="100" d="M-72 0H-52C-32 0-33-22-13-22S5 6 24 6H46Q60 6 72 0" stroke="currentColor"/>
-      <use class="pulse" xlink:href="#reasoning-route" stroke-width="6"/>
+      <path d="M-72 0H-52C-32 0-33-22-13-22S5 6 24 6H46Q60 6 72 0" stroke="currentColor"/>
       <use xlink:href="#rm-step" x="-52"/><use xlink:href="#rm-step" x="-13" y="-22"/><use xlink:href="#rm-step" x="33" y="6"/>
       <circle cx="90" r="22" fill="currentColor" opacity=".12"/>
       <circle cx="90" r="16" fill="currentColor"/>
       <path d="M82 0l5.5 5.5L98-6" stroke="white" stroke-width="3.6"/>
     </g>
     <use xlink:href="#rm-arrow" x="326" y="62"/>
-    <g class="tools" transform="translate(480 62)" color="#5159c9">
+    <g transform="translate(480 62)" color="#5159c9">
       <use xlink:href="#rm-field"/>
-      <ellipse class="halo" rx="146" ry="56" stroke="none" fill="currentColor" mask="url(#rm-soft)"/>
-      <path id="tools-route" pathLength="100" d="M-55-12C-28-43 22-43 51-15M41-16l10 1-1-10M54 13C26 43-25 43-54 13m10 1-10-1 1 10" stroke="currentColor"/>
-      <use class="pulse" xlink:href="#tools-route" stroke-width="6"/>
+      <path d="M-55-12C-28-43 22-43 51-15M41-16l10 1-1-10M54 13C26 43-25 43-54 13m10 1-10-1 1 10" stroke="currentColor"/>
       <use xlink:href="#rm-step" x="-10" y="-34"/>
       <use xlink:href="#rm-step" x="12" y="34"/>
       <circle cx="-77" r="23" stroke="currentColor" stroke-width="2.5" fill="white"/>
@@ -94,11 +150,9 @@
       <use xlink:href="#rm-terminal" x="81"/>
     </g>
     <use xlink:href="#rm-arrow" x="634" y="62"/>
-    <g class="agents" transform="translate(788 62)" color="#7843bb">
+    <g transform="translate(788 62)" color="#7843bb">
       <use xlink:href="#rm-field"/>
-      <ellipse class="halo" rx="146" ry="56" stroke="none" fill="currentColor" mask="url(#rm-soft)"/>
-      <path id="agents-route" pathLength="100" d="M-111 13H-92C-74 13-76-15-60-15H-43Q-31-15-23 0T-4 15H18C40 15 37-15 59-15H74Q91-15 91 2V14" stroke="currentColor"/>
-      <use class="pulse" xlink:href="#agents-route" stroke-width="6"/>
+      <path d="M-111 13H-92C-74 13-76-15-60-15H-43Q-31-15-23 0T-4 15H18C40 15 37-15 59-15H74Q91-15 91 2V14" stroke="currentColor"/>
       <path d="M-6 23C-6 49-69 48-69 12l-6 7m6-7 7 6M-29-17C-25-46 34-47 34-14l-6-6m6 6 6-7" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 5" opacity=".62"/>
       <use xlink:href="#rm-step" x="-110" y="13"/>
       <use xlink:href="#rm-step" x="-23"/>
@@ -109,9 +163,150 @@
       <path d="M91-29l23 8-23 9Z" fill="currentColor" stroke="currentColor" stroke-width="2"/>
     </g>
   </g>
-  <g text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold" font-size="24" fill="#243653">
-    <text x="172" y="139">Complex Reasoning</text>
-    <text x="480" y="139">LLM Tool Use</text>
-    <text x="788" y="139">Long-Horizon Agents</text>
+
+  <g class="rm-capabilities" transform="translate(0 58)">
+    <g transform="translate(172)" color="#1560b3">
+      <text class="rm-wide" y="132">Complex Reasoning</text>
+    </g>
+    <g transform="translate(480)" color="#5159c9">
+      <text class="rm-wide" y="132">LLM Tool Use</text>
+    </g>
+    <g transform="translate(788)" color="#793fb6">
+      <text class="rm-wide" y="132">Long-Horizon Agents</text>
+    </g>
+  </g>
+
+  <!-- Each trajectory starts at a capability and ends at a project. -->
+  <g class="rm-methods" transform="translate(0 206)">
+    <g class="rm-flow" fill="none" stroke-width="7" aria-hidden="true">
+      <g opacity=".24">
+        <g id="flow-reasoning">
+          <path pathLength="100" d="M172 0C172 39 96 29 96 74" stroke="#3587d3"/>
+          <path pathLength="100" d="M172 0C172 63 288 40 288 74" stroke="#507ed8"/>
+          <path pathLength="100" d="M172 0C172 45 480 36 480 74" stroke="#6465d9"/>
+          <path pathLength="100" d="M172 0C172 26 654 27 672 72" stroke="#7663d1"/>
+        </g>
+        <g id="flow-tools">
+          <path pathLength="100" d="M480 0C480 30 678 22 672 72" stroke="#7663d1"/>
+          <path pathLength="100" d="M480 0C480 15 846 16 864 72" stroke="#9760c8"/>
+        </g>
+        <g id="flow-agents">
+          <path pathLength="100" d="M788 0C788 35 870 29 864 72" stroke="#9760c8"/>
+        </g>
+      </g>
+      <use class="trace" xlink:href="#flow-reasoning"/>
+      <use class="trace" xlink:href="#flow-tools"/>
+      <use class="trace" xlink:href="#flow-agents"/>
+    </g>
+    <g class="rm-timeline" transform="translate(0 98)" fill="none" aria-hidden="true">
+      <use xlink:href="#rm-ends"/>
+      <path d="M145 0H239m-8-7 8 7-8 7M337 0H431m-8-7 8 7-8 7M529 0H623m-8-7 8 7-8 7M721 0H815m-8-7 8 7-8 7" stroke="url(#rm-spectrum)" opacity=".65" stroke-width="2.5"/>
+      <g class="rm-data" transform="translate(96)" color="#1568b9">
+        <g class="rm-icon" stroke="currentColor" stroke-width="2.25">
+          <use xlink:href="#rm-disc" stroke="none"/>
+          <path d="M-14-6 0-13 14-6 0 1ZM-14 0 0 7 14 0M-14 6 0 13 14 6"/>
+        </g>
+      </g>
+      <g class="rm-reward" transform="translate(288)" color="#315fc3">
+        <g class="rm-icon" stroke="currentColor" stroke-width="2.35">
+          <use xlink:href="#rm-disc" stroke="none"/>
+          <circle cx="-2.5" cy="-2.5" r="10.5"/>
+          <path d="M5 5l8 8M-8-2l4 4 7-8"/>
+        </g>
+      </g>
+      <g class="rm-policy" transform="translate(480)" color="#5854c0">
+        <g class="rm-icon" stroke="currentColor" stroke-width="2.35">
+          <use xlink:href="#rm-disc" stroke="none"/>
+          <path d="M-13-12V12H14M-8 5l7-8 5 4 9-11M5-10h8v8"/>
+        </g>
+      </g>
+      <g class="rm-verl" transform="translate(672)" color="#6549b8">
+        <g class="rm-icon" stroke="currentColor" stroke-width="2.25">
+          <use xlink:href="#rm-disc" stroke="none"/>
+          <rect x="-13" y="-12" width="26" height="10" rx="3"/><rect x="-13" y="2" width="26" height="10" rx="3"/>
+          <path d="M-8-7h.5m4 0H-3M-8 7h.5m4 0H-3" stroke-width="2.7"/>
+        </g>
+      </g>
+      <g class="rm-agent" transform="translate(864)" color="#793fb6">
+        <g class="rm-icon" stroke="currentColor" stroke-width="2.25">
+          <use xlink:href="#rm-disc" stroke="none"/>
+          <path d="M-13-4a14 14 0 0 1 25-3l-6 .5M12-7l.5-6M13 4a14 14 0 0 1-25 3l6-.5M-12 7l-.5 6"/>
+          <path d="M-6-4l4 4-4 4M1 4h5"/>
+        </g>
+      </g>
+    </g>
+    <!-- Paper dates use the submission cycle for the conference listed below. -->
+    <g class="rm-dates" transform="translate(0 147)">
+      <g class="rm-data" transform="translate(96)">
+        <title>ScaleQuest · ACL 2025 submission cycle (ARR deadline of February 15, 2025)</title>
+        <text>Feb 2025</text>
+      </g>
+      <g class="rm-reward" transform="translate(288)">
+        <title>SCAN · NeurIPS 2025 submission, May 2025</title>
+        <text>May 2025</text>
+      </g>
+      <g class="rm-policy" transform="translate(480)">
+        <title>FAPO · ICLR 2026 submission, September 2025</title>
+        <text>Sep 2025</text>
+      </g>
+      <g class="rm-verl" transform="translate(672)">
+        <title>View verl on GitHub</title>
+        <text>Feb 2026</text>
+      </g>
+      <g class="rm-agent" transform="translate(864)">
+        <title>View Uni-Agent on GitHub</title>
+        <text>Sep 2026</text>
+      </g>
+    </g>
+    <g class="rm-labels" transform="translate(0 38)">
+      <g class="rm-wide" transform="translate(0 137)">
+        <text x="96">Data Scaling</text>
+        <text x="288">Reward Modeling</text>
+        <text x="480">RL Algorithms</text>
+        <text x="672">RL Infra</text>
+        <text x="864">Agent Infra</text>
+      </g>
+    </g>
+    <g class="rm-projects" transform="translate(0 201)">
+      <g class="rm-data" transform="translate(96)">
+        <title>ScaleQuest (ACL 2025), First Author. Synthesizing reasoning problems for training LLMs.</title>
+        <text class="rm-name" x="-7">ScaleQuest</text>
+        <use xlink:href="#rm-external" x="55" y="-6"/>
+        <text class="rm-venue" y="23">ACL 2025</text>
+        <text class="rm-role" y="47">First Author</text>
+      </g>
+      <g class="rm-reward" transform="translate(288)">
+        <title>SCAN (NeurIPS 2025), First Author. Learning process rewards from noisy step annotations.</title>
+        <text class="rm-name" x="-7">SCAN</text>
+        <use xlink:href="#rm-external" x="28" y="-6"/>
+        <text class="rm-venue" y="23">NeurIPS 2025</text>
+        <text class="rm-role" y="47">First Author</text>
+      </g>
+      <g class="rm-policy" transform="translate(480)">
+        <title>FAPO (ICLR 2026), First Author. Reducing rewards for correct answers reached through flawed reasoning.</title>
+        <text class="rm-name" x="-7">FAPO</text>
+        <use xlink:href="#rm-external" x="27" y="-6"/>
+        <text class="rm-venue" y="23">ICLR 2026</text>
+        <text class="rm-role" y="47">First Author</text>
+      </g>
+      <g class="rm-verl" transform="translate(672)">
+        <title>verl, Core Contributor &amp; Maintainer. RL infrastructure for complex reasoning and LLM tool use.</title>
+        <text class="rm-name" x="-7">verl</text>
+        <use xlink:href="#rm-external" x="17" y="-6"/>
+        <text class="rm-role rm-position" y="23">Core Contributor</text>
+        <text class="rm-role" y="47">&amp; Maintainer</text>
+      </g>
+      <g class="rm-agent" transform="translate(864)">
+        <title>Uni-Agent, Project Leader &amp; Maintainer. Training agents to use tools over long horizons.</title>
+        <text class="rm-name" x="-7">Uni-Agent</text>
+        <use xlink:href="#rm-external" x="48" y="-6"/>
+        <text class="rm-role rm-position" y="23">Project Leader</text>
+        <text class="rm-role" y="47">&amp; Maintainer</text>
+      </g>
+    </g>
+  </g>
+  <g class="rm-summary rm-caption" transform="translate(0 488)" aria-hidden="true">
+    <path class="rm-wide" d="M24-13V-8Q24 0 32 0H250M710 0H928Q936 0 936-8V-13"/>
+    <text x="480" dy=".34em">Full-Stack Reinforcement Learning</text>
   </g>
 </svg>
