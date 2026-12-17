@@ -1,5 +1,5 @@
-<svg class="research-map" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-42 0 1044 931"
-     width="1044" height="931" preserveAspectRatio="xMidYMin meet" role="img" aria-labelledby="rm-title" aria-describedby="rm-description"
+<svg class="research-map" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-42 0 1044 946"
+     width="1044" height="946" preserveAspectRatio="xMidYMin meet" role="img" aria-labelledby="rm-title" aria-describedby="rm-description"
      text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
   <title id="rm-title">Yuyang’s Past Two Years</title>
   <desc id="rm-description">The top row tracks frontier LLM capabilities from complex reasoning to tool use and long-horizon agents. The bottom row shows my contributions across the reinforcement learning stack. ScaleQuest, SCAN and FAPO focus on complex reasoning. My work on verl connects complex reasoning with LLM tool use. Uni-Agent brings tool use to long-horizon agents.</desc>
@@ -17,20 +17,44 @@
     .research-map .rm-years { font-size: 36px; }
     .research-map .rm-dates { font-size: 31px; }
     .research-map .rm-capabilities { font-size: 36px; font-weight: bold; }
-    /* Keep all seven connections visible, even with motion disabled. */
-    .trace { opacity: 0; }
+    /* The arrow pauses at each branch for 20% of the 12s cycle.
+       The three starts match its arrivals at 8%, 39% and 70%. */
+    .journey { display: none; }
     @media (prefers-reduced-motion: no-preference) {
-      .trace {
-        stroke-dasharray: 100 100;
-        animation: trace 10.5s ease-in-out infinite;
+      .journey { display: inline; --cycle: 12s; }
+      .traveler { animation: travel var(--cycle) ease-in-out infinite; }
+      @keyframes travel {
+        0%       { transform: translateX(-16px); color: #66b7ff; opacity: 0; }
+        2%       { opacity: 1; }
+        8%, 28%  { transform: translateX(172px); color: #66b7ff; }
+        39%, 59% { transform: translateX(480px); color: #a5acff; }
+        70%, 90% { transform: translateX(788px); color: #ce9bff; }
+        96%      { opacity: 1; }
+        99%, 100% { transform: translateX(981px); color: #ce9bff; opacity: 0; }
       }
-      .trace:nth-of-type(2) { animation-delay: 3.5s; }
-      .trace:nth-of-type(3) { animation-delay: 7s; }
-      @keyframes trace {
+      .reasoning { --start: .96s; }
+      .tools { --start: 4.68s; }
+      .agents { --start: 8.4s; }
+      .trace, .origin, .targets {
+        opacity: 0;
+        animation: expand var(--cycle) ease-in-out var(--start) infinite;
+      }
+      .trace { stroke-dasharray: 100 100; }
+      .origin { animation-name: arrive; }
+      .targets { animation-name: highlight; }
+      @keyframes arrive {
+        0%, 25%, 100% { opacity: 0; }
+        1.5%, 20% { opacity: 1; }
+      }
+      @keyframes expand {
         0% { stroke-dashoffset: 100; opacity: 0; }
-        4% { opacity: .8; }
-        13%, 21% { stroke-dashoffset: 0; opacity: .8; }
-        31%, 100% { stroke-dashoffset: 0; opacity: 0; }
+        1.5% { opacity: .95; }
+        10%, 20% { stroke-dashoffset: 0; opacity: .95; }
+        27%, 100% { stroke-dashoffset: 0; opacity: 0; }
+      }
+      @keyframes highlight {
+        0%, 9%, 27%, 100% { opacity: 0; }
+        11%, 20% { opacity: .95; }
       }
     }
     .research-map .rm-labels { font-size: 30px; font-weight: bold; }
@@ -91,6 +115,8 @@
       <path d="M-19-15h.3m6 0h.3m6 0h.3" stroke-width="3.4"/>
       <path d="M-13-2l7 7-7 7M0 12h11" fill="none" stroke-width="3.4"/>
     </g>
+    <circle id="rm-junction" r="10" fill="#0d1117" stroke="currentColor" stroke-width="4"/>
+    <circle id="rm-target" r="44" fill="none" stroke="currentColor" stroke-width="5"/>
     <g id="rm-disc">
       <circle r="26" fill="#0d1117"/>
       <circle r="26" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-opacity=".28" stroke-width="1.6"/>
@@ -177,7 +203,7 @@
   </g>
 
   <!-- Each trajectory starts at a capability and ends at a project. -->
-  <g class="rm-methods" transform="translate(0 445)">
+  <g class="rm-methods" transform="translate(0 460)">
     <g class="rm-flow" fill="none" stroke-width="10" aria-hidden="true">
       <g opacity=".24">
         <g id="flow-reasoning">
@@ -194,9 +220,40 @@
           <path pathLength="100" d="M788 0C788 35 870 29 864 72" stroke="#ce9bff"/>
         </g>
       </g>
-      <use class="trace" xlink:href="#flow-reasoning"/>
-      <use class="trace" xlink:href="#flow-tools"/>
-      <use class="trace" xlink:href="#flow-agents"/>
+      <g class="journey">
+        <rect x="-24" y="-2" width="986" height="4" rx="2" fill="url(#rm-spectrum)" opacity=".21"/>
+        <g class="reasoning" color="#66b7ff">
+          <use class="trace" xlink:href="#flow-reasoning"/>
+          <use xlink:href="#rm-junction" x="172"/>
+          <circle class="origin" cx="172" r="8" fill="currentColor"/>
+          <g class="targets" transform="translate(0 108)">
+            <use class="rm-data" xlink:href="#rm-target" x="96"/>
+            <use class="rm-reward" xlink:href="#rm-target" x="288"/>
+            <use class="rm-policy" xlink:href="#rm-target" x="480"/>
+            <use class="rm-verl" xlink:href="#rm-target" x="672"/>
+          </g>
+        </g>
+        <g class="tools" color="#a5acff">
+          <use class="trace" xlink:href="#flow-tools"/>
+          <use xlink:href="#rm-junction" x="480"/>
+          <circle class="origin" cx="480" r="8" fill="currentColor"/>
+          <g class="targets" transform="translate(0 108)">
+            <use class="rm-verl" xlink:href="#rm-target" x="672"/>
+            <use class="rm-agent" xlink:href="#rm-target" x="864"/>
+          </g>
+        </g>
+        <g class="agents" color="#ce9bff">
+          <use class="trace" xlink:href="#flow-agents"/>
+          <use xlink:href="#rm-junction" x="788"/>
+          <circle class="origin" cx="788" r="8" fill="currentColor"/>
+          <g class="targets" transform="translate(0 108)">
+            <use class="rm-agent" xlink:href="#rm-target" x="864"/>
+          </g>
+        </g>
+        <g class="traveler" fill="currentColor" stroke="currentColor" stroke-width="1.6">
+          <path transform="scale(1.6)" d="M-9 0L-27-9 -23-2.6 -79 0 -23 2.6 -27 9Z"/>
+        </g>
+      </g>
     </g>
     <g class="rm-timeline" transform="translate(0 108)" fill="none" aria-hidden="true">
       <use xlink:href="#rm-ends"/>
@@ -300,7 +357,7 @@
       </g>
     </g>
   </g>
-  <g class="rm-summary rm-caption" transform="translate(0 895)" aria-hidden="true">
+  <g class="rm-summary rm-caption" transform="translate(0 910)" aria-hidden="true">
     <path class="rm-small" d="M24-21V-12Q24 0 36 0H85M875 0H924Q936 0 936-12V-21"/>
     <text x="480" dy=".34em">Full-Stack Reinforcement Learning</text>
   </g>
